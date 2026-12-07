@@ -1,0 +1,64 @@
+name: Cat Courier
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('{0} {1}', inputs.action, inputs.keywords) || 'Hourly feeds' }}
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour at :17
+  workflow_dispatch:         # the "Run workflow" form
+    inputs:
+      action:
+        description: "What should the courier do?"
+        type: choice
+        default: search papers
+        options:
+          - search papers
+          - follow keywords
+          - unfollow keywords
+          - list my keywords
+          - check feeds now
+      keywords:
+        description: "Keywords (separate several with commas)"
+        type: string
+        required: false
+      how_many:
+        description: "Papers per keyword (search)"
+        type: choice
+        default: "10"
+        options: ["5", "10", "20"]
+      sort:
+        description: "Search order"
+        type: choice
+        default: most relevant
+        options: [most relevant, newest first]
+
+permissions:
+  contents: write            # only to save the courier's memory files back to this repo
+
+concurrency:
+  group: cat-courier         # one run at a time, so memory files never clash
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Plain git and the runner's own Python: no third-party actions or packages touch the webhooks.
+      - name: Get the courier
+        run: git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+
+      - name: Deliver
+        run: python3 courier.py
+        env:
+          # Form inputs are passed as environment variables, never pasted into the script.
+          DISCORD_WEBHOOKS: ${{ secrets.DISCORD_WEBHOOKS }}
+          COURIER_ACTION: ${{ inputs.action }}
+          COURIER_KEYWORDS: ${{ inputs.keywords }}
+          COURIER_COUNT: ${{ inputs.how_many }}
+          COURIER_SORT: ${{ inputs.sort }}
+
+      - name: Remember what was posted
+        run: |
+          git config user.name "cat-courier"
+          git config user.email "cat-courier@users.noreply.github.com"
+          git add seen.json memory.json interests.json
+          git diff --cached --quiet || (git commit -q -m "courier: remember posted items" && git push -q)

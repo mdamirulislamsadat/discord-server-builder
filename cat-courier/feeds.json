@@ -1,0 +1,39 @@
+{
+  "_how_to": "Add a feed: copy one block, change name/url/channel, save. channel must be one of: lab_news, hot_papers, arxiv, acl, blogs, youtube. mode 'each' posts every item; 'digest' posts one summary list per run. YouTube url: https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID",
+  "feeds": [
+    {"name": "Anthropic News", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", "channel": "lab_news", "color": "#D97757"},
+    {"name": "Anthropic Research", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml", "channel": "lab_news", "color": "#D97757"},
+    {"name": "Anthropic Engineering", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml", "channel": "lab_news", "color": "#D97757"},
+    {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "channel": "lab_news", "color": "#10A37F"},
+    {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "channel": "lab_news", "color": "#4285F4"},
+    {"name": "Google Research", "url": "https://research.google/blog/rss/", "channel": "lab_news", "color": "#34A853"},
+    {"name": "Meta AI", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml", "channel": "lab_news", "color": "#0866FF"},
+    {"name": "Mistral AI", "url": "https://mistral.ai/news/rss", "channel": "lab_news", "color": "#FA520F"},
+    {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "channel": "lab_news", "color": "#FFD21E"},
+    {"name": "Thinking Machines Lab", "url": "https://thinkingmachines.ai/blog/index.xml", "channel": "lab_news", "color": "#9AA5B1"},
+
+    {"name": "Hugging Face Daily Papers", "url": "https://papers.takara.ai/api/feed", "channel": "hot_papers", "mode": "digest", "max": 20, "emoji": "🔥", "color": "#FF7A45", "browse": "https://huggingface.co/papers"},
+
+    {"name": "arXiv cs.CL · cs.AI · cs.LG", "url": "https://rss.arxiv.org/rss/cs.CL+cs.AI+cs.LG", "channel": "arxiv", "mode": "digest", "max": 25, "emoji": "📰", "color": "#B31B1B", "browse": "https://arxiv.org/list/cs.CL/new",
+     "keywords": ["language model", "LLM", "reasoning", "alignment", "interpretab", "agent", "benchmark", "retrieval", "instruction", "chain-of-thought", "safety", "multilingual", "evaluation"]},
+
+    {"name": "ACL Anthology papers", "url": "https://aclanthology.org/papers/index.xml", "channel": "acl", "mode": "digest", "max": 25, "emoji": "🏛️", "color": "#ED1C24", "browse": "https://aclanthology.org/"},
+    {"name": "ACL Anthology news", "url": "https://aclanthology.org/posts/index.xml", "channel": "acl", "color": "#ED1C24"},
+
+    {"name": "Lil'Log (Lilian Weng)", "url": "https://lilianweng.github.io/index.xml", "channel": "blogs", "color": "#C3A6FF"},
+    {"name": "BAIR Blog", "url": "https://bair.berkeley.edu/blog/feed.xml", "channel": "blogs", "color": "#003262"},
+    {"name": "Simon Willison", "url": "https://simonwillison.net/atom/entries/", "channel": "blogs", "color": "#7FD1B9"},
+    {"name": "Ahead of AI (Sebastian Raschka)", "url": "https://magazine.sebastianraschka.com/feed", "channel": "blogs", "color": "#F7A8B8"},
+    {"name": "Import AI (Jack Clark)", "url": "https://jack-clark.net/feed/", "channel": "blogs", "color": "#FFD166"},
+    {"name": "The Gradient", "url": "https://thegradient.pub/rss/", "channel": "blogs", "color": "#A0C4FF"},
+
+    {"name": "Anthropic (YouTube)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA", "channel": "youtube", "color": "#FF0000"},
+    {"name": "Two Minute Papers", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg", "channel": "youtube", "color": "#FF0000"},
+    {"name": "3Blue1Brown", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw", "channel": "youtube", "color": "#FF0000"},
+    {"name": "Andrej Karpathy", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ", "channel": "youtube", "color": "#FF0000"},
+    {"name": "AI Explained", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw", "channel": "youtube", "color": "#FF0000"},
+    {"name": "Yannic Kilcher", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZHmQk67mSJgfCCTn7xBfew", "channel": "youtube", "color": "#FF0000"},
+    {"name": "Welch Labs", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UConVfxXodg78Tzh5nNu85Ew", "channel": "youtube", "color": "#FF0000"},
+    {"name": "Machine Learning Street Talk", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMLtBahI5DMrt0NPvDSoIRQ", "channel": "youtube", "color": "#FF0000"}
+  ]
+}

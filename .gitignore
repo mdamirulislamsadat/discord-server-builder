@@ -1,0 +1,7 @@
+# Never upload the bot token
+.env
+courier_webhooks.secret.json
+.state.json
+.venv/
+__pycache__/
+paste_webhooks_here.txt
