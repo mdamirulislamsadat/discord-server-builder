@@ -1,7 +1,11 @@
+<p align="center"><img src="assets/banner.png" alt="The Meow & Meow Discord server banner, drawn by art.py" width="720"></p>
+
 # 🐾 Meow & Meow: Discord Server Builder
 
 Everything that builds and runs the **Meow & Meow** Discord server. The full manual lives in the server itself,
 in the owner-only channel **📕┃owner-handbook** (rebuilt from the live server on every run).
+
+The banner above, the icon, 15 emojis and 5 stickers are all drawn by `art.py`. The server layout lives in one file, `layout.py`.
 
 ## What's in this folder
 
